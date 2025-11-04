@@ -42,13 +42,13 @@ Widget ini sering digunakan sebagai widget root karena banyak *widget-widget* la
 
 **4. Jelaskan perbedaan antara StatelessWidget dan StatefulWidget. Kapan kamu memilih salah satunya?**
 
---> StatelessWidget (Widget "Statis")
-- Widget yang tidak bisa berubah setelah dibuat. Tampilannya murni bergantung pada data yang diberikan oleh parent-nya.
+--> StatelessWidget (Widget **Statis**)
+- Widget yang tidak bisa berubah setelah dibuat (*immutable*). Tampilannya murni bergantung pada data yang diberikan oleh *parent*-nya.
 - Digunakan saat tampilan widget tersebut tidak akan pernah berubah karena interaksi pengguna.
 - Contoh dalam aplikasi ini: ```MyApp```, ```MyHomePage```, ```InfoCard```, dan ```ItemCard```. Semuanya adalah ```StatelessWidget``` karena mereka hanya menampilkan data (seperti nama, NPM, atau nama item) dan tidak menyimpan *state*.
 
---> StatefulWidget (Widget "Dinamis")
-- Widget yang bisa berubah tampilannya selama digunakan, memiliki *state* yang bisa diubah.
+--> StatefulWidget (Widget **Dinamis**)
+- Widget yang bisa berubah tampilannya selama digunakan, memiliki *state* yang bisa diubah (*mutable*).
 - Digunakan saat widget perlu bereaksi terhadap input pengguna atau perubahan data internal.
 - Contoh: ```Checkbox``` (bisa dicentang/tidak), ```TextField``` (bisa diketik), atau halaman yang menampilkan counter yang bertambah saat tombol ditekan.
 
@@ -62,12 +62,12 @@ Di metode ```build(BuildContext context)```, ```context``` digunakan dalam beber
 
 **6. Jelaskan konsep "hot reload" di Flutter dan bagaimana bedanya dengan "hot restart".**
 
---> Hot reload
+--> **Hot reload**
 - Menyuntikkan perubahan kode baru ke proses yang sedang berjalan.
 - *State* UI dipertahankan (nilai counter, posisi scroll, isi form tetap).
 - Cepat untuk perubahan tampilan & logika ringan.
 
---> Hot restart
-- Menjalankan ulang aplikasi dari main(), menghilangkan semua *state* di memori.
-- Cocok saat terdapat perubahan besar atau menyentuh inisialisasi awal, saat hot reload tidak berefek, atau saat ingin menguji aplikasi dalam keadaan bersih.
+--> **Hot restart**
+- Menjalankan ulang aplikasi dari ```main()```, menghilangkan semua *state* di memori.
+- Cocok saat terdapat perubahan besar atau menyentuh inisialisasi awal, saat *hot reload* tidak berefek, atau saat ingin menguji aplikasi dalam keadaan bersih.
 - Lebih lambat dibandingkan *hot reload*.
