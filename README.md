@@ -71,3 +71,43 @@ Di metode ```build(BuildContext context)```, ```context``` digunakan dalam beber
 - Menjalankan ulang aplikasi dari ```main()```, menghilangkan semua *state* di memori.
 - Cocok saat terdapat perubahan besar atau menyentuh inisialisasi awal, saat *hot reload* tidak berefek, atau saat ingin menguji aplikasi dalam keadaan bersih.
 - Lebih lambat dibandingkan *hot reload*.
+
+
+# [Tugas 8]
+**1. Jelaskan perbedaan antara Navigator.push() dan Navigator.pushReplacement() pada Flutter. Dalam kasus apa sebaiknya masing-masing digunakan pada aplikasi Football Shop kamu?**
+
+--> ```Navigator.push()```: Menumpuk halaman baru di atas halaman sekarang. Halaman sebelumnya **tidak dihapus** dari stack dapat diakses dengan tombol *back* atau melalui ```Navigator.pop```.
+
+Sebaiknya ini dipakai dalam navigasi halaman baru seperti dari halaman **Home** ke **Form Create Product**. Sehingga, pengguna bisa kembali ke halaman *home* tanpa menyimpan produk jika mau.
+
+--> ```Navigator.pushReplacement()```: Mengganti halaman sekarang dengan halaman baru. Halaman lama **dihapus** dari stack dan tidak bisa dikembalikan dengan tombol *back*.
+
+Sebaiknya ini dipakai saat menyelesaikan suatu aksi, seperti setelah berhasil submit form (jika halaman lihat produk sudah selesai). Hal ini dilakukan sehingga pengguna tidak dapat kembali ke halaman form yang sudah disubmit sebelumnya.
+
+**2. Bagaimana kamu memanfaatkan hierarchy widget seperti Scaffold, AppBar, dan Drawer untuk membangun struktur halaman yang konsisten di seluruh aplikasi?**
+- ```Scaffold```: Sebuah widget kerangka dasar yang menyediakan struktur visual standar untuk sebuah halaman. ```Scaffold``` menyediakan *slot* properti untuk elemen umum seperti appBar, body, dan drawer.
+- ```AppBar```: Widget yang ditempatkan di properti ```appBar``` milik ```Scaffold```. Ini adalah bilah atas halaman yang umumnya berisi judul halaman (seperti di ```menu.dart``` dan ```productlist_form.dart```) dan tombol untuk membuka Drawer.
+- ```Drawer```: Widget yang ditempatkan di properti ```drawer``` milik ```Scaffold```. Ini adalah panel navigasi samping yang bisa dikeluarkan dengan tombol *hamburger menu* di atas kiri layar.
+
+Dalam aplikasi ini, agar struktur halaman konsisten, dibuat satu widget ```LeftDrawer``` yang akan dipanggil dan digunakan kembali di properti ```drawer``` pada ```Scaffold``` di setiap halaman utama (seperti di ```menu.dart``` dan ```productlist_form.dart```). Dengan cara ini, semua halaman memiliki menu navigasi samping yang sama.
+
+**3. Dalam konteks desain antarmuka, apa kelebihan menggunakan layout widget seperti Padding, SingleChildScrollView, dan ListView saat menampilkan elemen-elemen form? Berikan contoh penggunaannya dari aplikasi kamu.**
+
+--> **Padding**:
+- **Kelebihan**: Memberikan ruang kosong atau jarak di sekeliling *child widget*-nya.
+- **Contoh penggunaan**: Di ```productlist_form.dart```, setiap ```TextFormField``` dibungkus dengan ```Padding``` yang mencegah field input saling menempel satu sama lain dan juga memberi jarak dari tepi layar, sehingga antarmuka terlihat lebih rapi dan tidak sempit.
+
+--> **SingleChildScrollView**:
+- **Kelebihan**: Membuat *child widget*-nya dapat di-scroll jika ukurannya melebihi layar.
+- **Contoh penggunaan**: Di ```productlist_form.dart```, ```SingleChildScrollView``` membungkus ```Column``` yang berisi semua ```TextFormField```. Ini sangat penting untuk mencegah *render overflow error* (contohnya saat keyboard virtual ditampilkan). Pengguna tetap dapat men-scroll ke atas dan ke bawah untuk mengakses semua field dalam form.
+
+--> **ListView**:
+- **Kelebihan**: ```ListView``` adalah widget yang secara bawaan menyusun *children*-nya dalam daftar yang bisa di-scroll. Mirip dengan kombinasi widget ```Column``` + ```SingleChildScrollView```.
+- **Contoh penggunaan**: Pada ```left_drawer.dart```, ```ListView``` digunakan sebagai child utama dari ```Drawer```. ```ListView``` ini berisi ```DrawerHeader``` dan semua ```ListTile``` (menu "Home" dan "Create Product"). Penggunaan ini memastikan bahwa jika ditambahkan lebih banyak menu di drawer hingga melebihi tinggi layar, daftar menu tersebut dapat di-*scroll* oleh pengguna dan tidak akan menyebabkan overflow error.
+
+**4. Bagaimana kamu menyesuaikan warna tema agar aplikasi Football Shop memiliki identitas visual yang konsisten dengan brand toko?**
+- Pengaturan tema aplikasi dipusatkan di ```main.dart``` dalam widget ```ThemeData```.
+- Properti ```colorScheme``` digunakan untuk mendefinisikan palet warna. ```primarySwatch: Colors.orange``` menetapkan warna oranye sebagai warna utama *brand* (sesuai dengan aplikasi web sebelumnya).
+- Flutter secara otomatis menggunakan ```primarySwatch``` ini untuk mewarnai berbagai komponen. Inilah sebabnya ```AppBar``` di ```menu.dart``` dan ```DrawerHeader``` di ```left_drawer.dart``` secara otomatis mendapatkan warna oranye dari tema, tanpa perlu mengaturnya secara manual di setiap widget.
+- Tema widget ```appBar``` juga diatur menggunakan widget ```AppBarTheme``` tepat setelah properti ```colorScheme```. ```AppBarTheme``` disini merubah tombol *hamburger menu* menjadi berwarna hitam.
+- Pengaturan *brightness*: ```Brightness.dark``` dan ```scaffoldBackgroundColor``` di ```ThemeData``` juga memastikan bahwa seluruh aplikasi memiliki tampilan *dark mode* yang seragam.

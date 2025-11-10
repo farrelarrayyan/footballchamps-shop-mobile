@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:footballchamps_shop/menu.dart';
+import 'package:footballchamps_shop/screens/menu.dart';
 
 void main() {
   runApp(const MyApp());
@@ -35,6 +35,11 @@ class MyApp extends StatelessWidget {
           primarySwatch: Colors.orange,
           backgroundColor: const Color(0xFF111827), 
         ).copyWith(secondary: const Color(0xFFFF7B00)),
+        appBarTheme: const AppBarTheme(
+        foregroundColor: Colors.black,
+        iconTheme: IconThemeData(color: Colors.black),
+        actionsIconTheme: IconThemeData(color: Colors.black),
+        ),
 
   // Tambahan 1 baris agar latar Scaffold ikut warna background gelapmu
   scaffoldBackgroundColor: const Color(0xFF111827),
