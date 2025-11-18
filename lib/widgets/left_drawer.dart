@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:footballchamps_shop/screens/menu.dart';
+import 'package:footballchamps_shop/screens/product_entry_list.dart';
 import 'package:footballchamps_shop/screens/productlist_form.dart';
 
 class LeftDrawer extends StatelessWidget {
@@ -11,9 +12,9 @@ class LeftDrawer extends StatelessWidget {
       child: ListView(
         children: [
           SizedBox(
-            height: 200, // atur sesuai kebutuhan: 180–220
-            child: const DrawerHeader(
-              decoration: BoxDecoration(color: Colors.orange),
+            height: 200,
+            child: DrawerHeader(
+              decoration: BoxDecoration(color: Colors.orange[700]),
               child: Column(
                 children: [
                   Text(
@@ -57,6 +58,14 @@ class LeftDrawer extends StatelessWidget {
             // Bagian redirection ke ProductFormPage
             onTap: () {
               Navigator.pushReplacement(context, MaterialPageRoute(builder: (context) => const ProductFormPage()));
+            },
+          ),
+          ListTile(
+            leading: const Icon(Icons.shelves),
+            title: const Text('Product List'),
+            onTap: () {
+              // Bagian redirection ke product list page
+              Navigator.push(context, MaterialPageRoute(builder: (context) => const ProductEntryListPage()));
             },
           ),
         ],

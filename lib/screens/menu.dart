@@ -13,6 +13,7 @@ class MyHomePage extends StatelessWidget {
     ItemHomepage("All Products", Icons.shelves, Colors.blue),
     ItemHomepage("My Products", Icons.person, Colors.green),
     ItemHomepage("Create Product", Icons.add, Colors.red),
+    ItemHomepage("Logout", Icons.logout, Colors.orange[700]!),
   ];
 
   @override
